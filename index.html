@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teague Handmade</title>
+    <meta name="description" content="Jen Teague — artist portfolio" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Forum&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #2c5450; /* forest green-blue: main background */
+        --butter: #f2e3a0; /* soft yellow: gallery background + link hover */
+        --ink: #1c2e2c; /* deep forest, text on yellow */
+        --cream: #fdf8e6; /* text on forest */
+        --heading: "Forum", serif;
+        --body: "PT Serif", serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--forest);
+        color: var(--cream);
+        font-family: var(--body);
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--butter);
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--heading);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 4vw;
+        /* tinted bar so the yellow text stays readable over the yellow gallery */
+        background: rgba(44, 84, 80, 0.85);
+        backdrop-filter: blur(6px);
+      }
+      html {
+        scroll-padding-top: 6rem; /* stop the fixed menu covering section tops */
+      }
+      header,
+      .hero {
+        color: var(--butter);
+      }
+      header a:hover {
+        color: var(--cream);
+      }
+      header .title {
+        font-family: var(--heading);
+        font-size: 1.6rem;
+      }
+      header nav {
+        display: flex;
+        gap: 2rem;
+        font-size: 1.05rem;
+      }
+
+      /* 30% keeps the three hanging prints in frame when wide screens crop the photo */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 6rem 1rem;
+        background: url("assets/art3.jpeg") center 30% / cover;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        opacity: 0.15;
+      }
+      .hero > * {
+        position: relative;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 9vw, 7rem);
+        line-height: 1;
+        word-spacing: 0.6em;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+      }
+      .hero h2 {
+        font-size: clamp(1.3rem, 3vw, 2.2rem);
+        margin-top: 1rem;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      .section {
+        padding: 6rem 4vw;
+      }
+      .narrow {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .statement h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+        line-height: 1.25;
+        text-align: justify;
+      }
+      .bio p {
+        font-size: 1.25rem;
+        text-align: justify;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin-top: 4rem;
+        text-align: center;
+      }
+      .links a {
+        font-family: var(--heading);
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+
+      .work {
+        background: var(--butter);
+        color: var(--ink);
+      }
+      .work > h1 {
+        text-align: center;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        margin-bottom: 3rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .grid a {
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+      }
+      .grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .grid h3 {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        padding: 1rem;
+        text-align: center;
+        font-size: 2rem;
+        color: var(--cream);
+        background: rgba(28, 46, 44, 0.6);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .grid a:hover h3,
+      .grid a:focus-visible h3 {
+        opacity: 1;
+      }
+
+      footer {
+        text-align: center;
+        padding: 4rem 1rem;
+        font-size: 1.1rem;
+      }
+      footer a {
+        text-decoration: underline;
+      }
+      footer h1 {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        margin-bottom: 1rem;
+      }
+      .contact-form {
+        display: grid;
+        gap: 1.25rem;
+        max-width: 600px;
+        margin: 2.5rem auto 3rem;
+        text-align: left;
+      }
+      .contact-form label {
+        display: grid;
+        gap: 0.4rem;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        font: inherit;
+        padding: 0.75rem;
+        border: 1px solid var(--butter);
+        border-radius: 4px;
+        background: var(--cream);
+        color: var(--ink);
+      }
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: 2px solid var(--butter);
+        outline-offset: 2px;
+      }
+      .contact-form button {
+        justify-self: start;
+        font-family: var(--heading);
+        font-size: 1.3rem;
+        padding: 0.6rem 2rem;
+        border: 0;
+        border-radius: 4px;
+        background: var(--butter);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .contact-form button:hover {
+        background: var(--cream);
+      }
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        header {
+          flex-direction: column;
+          gap: 0.75rem;
+          padding: 1.25rem 16px;
+        }
+        header nav {
+          gap: 1.25rem;
+        }
+        .section {
+          padding: 4rem 16px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .grid h3 {
+          opacity: 1;
+          background: linear-gradient(transparent 60%, rgba(28, 46, 44, 0.75));
+          align-content: end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="title" href="#top">Teague Handmade</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>TEAGUE HANDMADE</h1>
+      <h2>Printmaker &amp; Painter</h2>
+    </section>
+
+    <!-- TODO(Jen): replace the placeholder copy below with your own words -->
+    <section class="section statement" id="about">
+      <div class="narrow">
+        <h2>
+          Jen is a printmaker and painter making handmade lino prints and
+          patterned paintings inspired by plants, insects and the natural world.
+        </h2>
+      </div>
+    </section>
+
+    <section class="section bio">
+      <div class="narrow">
+        <p>
+          Each print is hand-carved and hand-pulled in small editions on
+          deckle-edged paper. Her paintings build layer upon layer of line and
+          mark-making into dense, map-like landscapes. Add a few lines here
+          about exhibitions, commissions or where to buy her work.
+        </p>
+        <div class="links">
+          <a href="#work">WORK</a>
+          <a href="#contact">CONTACT</a>
+          <a
+            href="https://www.instagram.com/teaguehandmade/"
+            target="_blank"
+            rel="noopener"
+            >INSTAGRAM</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <h1>Explore the Work</h1>
+      <!-- Titles are placeholders: edit the <h3> and alt text for each piece -->
+      <div class="grid">
+        <a href="assets/art1.jpeg"
+          ><img
+            src="assets/art1.jpeg"
+            alt="Lino prints of moths, beetles and flowers"
+            loading="lazy"
+          />
+          <h3>Moth &amp; Beetle Prints</h3></a
+        >
+        <a href="assets/art2.jpeg"
+          ><img src="assets/art2.jpeg" alt="Artwork 2" loading="lazy" />
+          <h3>Untitled II</h3></a
+        >
+        <a href="assets/art3.jpeg"
+          ><img src="assets/art3.jpeg" alt="Artwork 3" loading="lazy" />
+          <h3>Untitled III</h3></a
+        >
+        <a href="assets/art4.jpeg"
+          ><img src="assets/art4.jpeg" alt="Artwork 4" loading="lazy" />
+          <h3>Untitled IV</h3></a
+        >
+        <a href="assets/art5.jpeg"
+          ><img src="assets/art5.jpeg" alt="Artwork 5" loading="lazy" />
+          <h3>Untitled V</h3></a
+        >
+        <a href="assets/art6.jpeg"
+          ><img src="assets/art6.jpeg" alt="Artwork 6" loading="lazy" />
+          <h3>Untitled VI</h3></a
+        >
+        <a href="assets/art7.jpeg"
+          ><img src="assets/art7.jpeg" alt="Artwork 7" loading="lazy" />
+          <h3>Untitled VII</h3></a
+        >
+        <a href="assets/art8.jpeg"
+          ><img src="assets/art8.jpeg" alt="Artwork 8" loading="lazy" />
+          <h3>Untitled VIII</h3></a
+        >
+        <a href="assets/art9.jpeg"
+          ><img src="assets/art9.jpeg" alt="Artwork 9" loading="lazy" />
+          <h3>Untitled IX</h3></a
+        >
+      </div>
+    </section>
+
+    <footer id="contact">
+      <h1>Contact</h1>
+      <p>
+        If you would like to contact Jen or request a commission, please fill
+        out the form below.
+      </p>
+      <!-- Netlify detects this form at deploy time. Spam protection: hidden
+           honeypot field + Netlify reCAPTCHA (Netlify also runs Akismet on every submission) -->
+      <form
+        class="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-netlify-recaptcha="true"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <label>Name <input type="text" name="name" required maxlength="100" autocomplete="name" /></label>
+        <label>Email <input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+        <label>Message <textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+        <div data-netlify-recaptcha="true"></div>
+        <button type="submit">Send</button>
+      </form>
+      <p>
+        Find Jen on
+        <a
+          href="https://www.instagram.com/teaguehandmade/"
+          target="_blank"
+          rel="noopener"
+          >Instagram</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>
